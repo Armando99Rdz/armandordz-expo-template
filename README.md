@@ -1,50 +1,61 @@
-# Welcome to your Expo app 👋
+# Expo app 👋
+From [ArmandoRdz.Xyz](https://github.com/Armando99Rdz/armandordz-expo-template) template
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## setup project
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### Install dependencies
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Start the app
 
-## Learn more
+```bash
+# start expo server:
+npx expo start
+# running on specific platform:
+npx expo run:android
+npx expo run:ios
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### release project
+```bash
+# re-generar codigo nativo (ios/, android/)
+npx expo prebuild --clean
+# especifiando plataforma:
+npx expo prebuild --clean -p [android|ios]
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+# ANDROID
+# generate apk;
+npm run release:apk # or
+cd android && ./gradlew assembleRelease
+# generat aab:
+npm run release:aab # or
+cd android && ./gradlew bundleRelease
+```
 
-## Join the community
+**Signing**
+```bash
+keytool -genkeypair -v -keystore release.jks -storepass storePass -keypass keyPass -keyalg RSA -keysize 2048 -validity 10000 -alias keyAlias -dname "CN=ArmandoRdz, OU=IT, O=ArmandoRdz.Xyz, L=San Pedro Garza García, S=Nuevo León, C=MX"
+```
 
-Join our community of developers creating universal apps.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## troubleshooting
+
+```bash
+# reinstall npm dependencies
+rm -rf node_modules/
+npm i
+
+# re-generar codigo nativo (ios/, android/)
+npx expo prebuild --clean # then run the app
+
+```
+
+## template
+```bash
+# create expo app using my template:
+npx create-expo-app@latest myApp \
+  --template github:Armando99Rdz/armandordz-expo-template
+```

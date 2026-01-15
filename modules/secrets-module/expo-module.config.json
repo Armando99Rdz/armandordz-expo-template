@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android", "web"],
+  "apple": {
+    "modules": ["SecretsModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.secretsmodule.SecretsModule"]
+  }
+}

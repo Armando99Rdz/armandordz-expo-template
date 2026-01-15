@@ -41,3 +41,15 @@ app-example
 # generated native folders
 /ios
 /android
+
+
+
+# Android native modules (local)
+**/android/.gradle/
+**/android/build/
+**/android/.idea/
+**/android/.cxx/
+**/android/*.iml
+
+# iOS native modules (local)
+**/ios/Pods/
